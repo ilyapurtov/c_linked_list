@@ -1,6 +1,5 @@
 #include <assert.h>
-#include <stdio.h>
-#include <string.h>
+
 #define LINKED_LIST_IMPLEMENTATION
 #include "linked_list.h"
 

@@ -1,10 +1,12 @@
-#pragma once
+#ifndef LINKED_LIST_H
+#define LINKED_LIST_H
 
-#include <stdio.h>
-#include <stdlib.h>
+#include <malloc.h>
 #include <string.h>
 
-#define LL_ERR_MALLOC -1
+// #define LINKED_LIST_IMPLEMENTATION
+
+#define LL_ERR_ALLOC -1
 #define LL_ERR_INDEX_OUT_OF_BOUNDS -2
 #define LL_ERR_WRONG_TYPE_SIZE -3
 #define LL_ERR_ZERO_ITEM_SIZE -4
@@ -40,14 +42,15 @@ void* ll_get(LinkedList* list, size_t index);
 
 size_t ll_len(const LinkedList* list);
 
-#define LINKED_LIST_IMPLEMENTATION          // ! remove
+#endif // LINKED_LIST_H
+
 #ifdef LINKED_LIST_IMPLEMENTATION
 
 int ll_init_s(LinkedList** list, size_t item_size) {
     if (item_size == 0) return LL_ERR_ZERO_ITEM_SIZE;
     LinkedList* tmp = (LinkedList*)calloc(1, sizeof(*tmp));
     if (!tmp) {
-        return LL_ERR_MALLOC;
+        return LL_ERR_ALLOC;
     }
     tmp->_item_size = item_size;
     *list = tmp;
@@ -66,11 +69,11 @@ size_t ll_len(const LinkedList* list) {
 
 static int ll__allocate_node(LinkedListNode** node, const void* data, size_t data_size) {
     LinkedListNode* new_node = (LinkedListNode*)calloc(1, sizeof(*new_node));
-    if (!new_node) return LL_ERR_MALLOC;
+    if (!new_node) return LL_ERR_ALLOC;
     new_node->_item = malloc(data_size);
     if (!new_node->_item) {
         free(new_node);
-        return LL_ERR_MALLOC;
+        return LL_ERR_ALLOC;
     }
 
     memcpy(new_node->_item, data, data_size);
