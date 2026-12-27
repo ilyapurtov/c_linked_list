@@ -4,39 +4,17 @@
 #include "linked_list.h"
 
 void test_init() {
-    { // unsafe init
-        LinkedList* list = ll_init(sizeof(long));
-        assert(list != NULL);
-        assert(ll_len(list) == 0);
-        assert(list->_item_size == sizeof(long));
-        assert(list->_head == NULL);
-        ll_free(list);
-    }
-    { // safe init
-        LinkedList* list;
-        ll_init_s(&list, sizeof(double));
-        assert(list != NULL);
-        assert(ll_len(list) == 0);
-        assert(list->_item_size == sizeof(double));
-        assert(list->_head == NULL);
-        ll_free(list);
-    }
-    { // zero item size (unsafe init)
-        LinkedList* list = ll_init(0);
-        assert(list == NULL);
-        ll_free(list);
-    }
-    {  // zero item size (safe init)
-        LinkedList* list = NULL;
-        int res = ll_init_s(&list, 0);
-        assert(list == NULL);
-        assert(res == LL_ERR_ZERO_ITEM_SIZE);
-        ll_free(list);
-    }
+    LinkedList _list = ll_init(sizeof(long));
+    LinkedList* list = &_list;
+    assert(ll_len(list) == 0);
+    assert(list->_item_size == sizeof(long));
+    assert(list->_head == NULL);
+    ll_free(list);
 }
 
 void test_insert() {
-    LinkedList* list = ll_init(sizeof(double));
+    LinkedList _list = ll_init(sizeof(double));
+    LinkedList* list = &_list;
     ll_insert(list, 1.0, 0);
     assert(list->_len == 1);
     assert(ll_get_t(list, 0, double) == 1.0);
@@ -87,7 +65,8 @@ void test_insert() {
 }
 
 void test_remove() {
-    LinkedList* list = ll_init(sizeof(int));
+    LinkedList _list = ll_init(sizeof(int));
+    LinkedList* list = &_list;
     ll_append(list, 1);
     ll_append(list, 2);
     ll_append(list, 3);
@@ -119,7 +98,8 @@ void test_remove() {
 }
 
 void test_get() { // invalid index get test
-    LinkedList* list = ll_init(sizeof(int));
+    LinkedList _list = ll_init(sizeof(int));
+    LinkedList* list = &_list;
     assert(ll_get(list, 0) == NULL);
 }
 int main() { test_init(); test_insert(); test_remove(); test_get(); }
