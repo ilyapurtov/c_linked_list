@@ -5,7 +5,7 @@
 #include <malloc.h>
 #include <string.h>
 
-#define LINKED_LIST_IMPLEMENTATION
+// #define LINKED_LIST_IMPLEMENTATION
 
 #define LL_ERR_ALLOC -1
 #define LL_ERR_INDEX_OUT_OF_BOUNDS -2
